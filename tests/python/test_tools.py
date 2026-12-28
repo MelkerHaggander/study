@@ -61,7 +61,10 @@ def test_the_zip_holds_the_skill_folder_without_caches(copy):
 
 def test_the_plugin_describes_the_same_skill():
     plugin = json.loads((REPO / "study" / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
-    assert f"name: {plugin['name']}\n" in (REPO / "study" / "SKILL.md").read_text(encoding="utf-8")
+    skill = (REPO / "study" / "SKILL.md").read_text(encoding="utf-8")
+    assert f"name: {plugin['name']}\n" in skill
+    assert f"  author: {plugin['author']['name']}\n" in skill
+    assert f'  version: "{plugin["version"]}"\n' in skill
     assert plugin["version"] == STUDYKIT_VERSION
     with zipfile.ZipFile(REPO / "dist" / "study-skill.zip") as archive:
         names = archive.namelist()

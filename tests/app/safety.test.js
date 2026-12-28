@@ -61,11 +61,25 @@ test('no en dash or em dash in the shipped assets and tests', () => {
 
 test('styles.css covers the required layout and accessibility rules', () => {
   for (const s of ['[hidden]', '.visually-hidden', ':focus-visible', '@media print', 'prefers-color-scheme: dark',
-    'prefers-reduced-motion', 'min-width: 900px', 'max-width: 899.98px', 'minmax(0, 48rem)', 'html.print-solutions', '.is-locked [data-answer-bearing]',
+    'prefers-reduced-motion', 'min-width: 900px', 'max-width: 899.98px', 'minmax(0, 1fr)', 'html.print-solutions', '.is-locked [data-answer-bearing]',
     '[data-answer-bearing]', '.print-only', 'overflow-x: auto']) {
     assert.ok(CSS.includes(s), 'missing CSS rule: ' + s);
   }
   assert.match(CSS, /\[hidden\]\s*\{\s*display:\s*none\s*!important;\s*\}/);
+});
+
+test('dark mode changes colours and nothing else', () => {
+  const dark = CSS.match(/@media \(prefers-color-scheme: dark\) \{\n([\s\S]*?)\n\}\n/);
+  assert.equal(CSS.split('prefers-color-scheme').length, 2, 'one dark block');
+  const rules = dark[1].match(/^ {2}(\S.*)$/gm).map((line) => line.trim());
+  assert.deepEqual(rules, [':root {', '}'], 'it only sets variables');
+  const light = CSS.slice(0, dark.index);
+  const print = CSS.slice(CSS.indexOf('@media print {'));
+  for (const [, name, value] of dark[1].matchAll(/^ {4}(.+?): (.+);$/gm)) {
+    assert.match(value, /^#[0-9a-f]{6}$/, name + ' is a colour');
+    assert.match(light, new RegExp(`^ {2}${name}: #[0-9a-f]{6};`, 'm'), name + ' has a light value');
+    assert.match(print, new RegExp(`^ {4}${name}: #[0-9a-f]{6};`, 'm'), name + ' has a value for paper');
+  }
 });
 
 test('the exported API has the documented modules', () => {

@@ -10,6 +10,7 @@ ASSETS_DIR = SKILL_DIR / "assets"
 
 TEMPLATE = ASSETS_DIR / "study-template.html"
 STYLES_CSS = ASSETS_DIR / "styles.css"
+HEADING_FONT = ASSETS_DIR / "fonts" / "study-serif-bold.woff2"
 CONTENT_SCHEMA = ASSETS_DIR / "content-schema.json"
 UI_LABELS = ASSETS_DIR / "ui-labels.json"
 

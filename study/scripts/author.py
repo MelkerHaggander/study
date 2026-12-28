@@ -186,11 +186,29 @@ def example(src: str, inputs=None, expect: str | None = None, label: str | None 
 
 # ---------------------------------------------------------------- figures
 
-PALETTE = {"fg": "#1d2126", "muted": "#4b525c", "line": "#8c857a", "bg": "#f7f5f0",
-           "blue": ("#295a89", "#dce8f5"), "orange": ("#b4530a", "#fbe3cf"), "green": ("#1d6b35", "#dcefe2"),
-           "red": ("#a3221b", "#f6dad7"), "gray": ("#6b655c", "#e6e2da")}
+# Every colour is a pair, light and dark. A box colour has two pairs: its line and its fill.
+PALETTE = {"fg": ("#0b1020", "#f2f5fa"), "muted": ("#4a5569", "#a5b0c0"), "line": ("#7685a0", "#66758a"),
+           "bg": ("#f2f6fc", "#0c141d"),
+           "blue": (("#0a3fd2", "#79bbff"), ("#dbe7fe", "#0a2c5c")),
+           "orange": (("#9a4503", "#f5b06a"), ("#fce8d5", "#38200a")),
+           "green": (("#12652f", "#7fd99b"), ("#dcf2e3", "#0e2b1a")),
+           "red": (("#ab1f1b", "#ff9a92"), ("#fbe0de", "#3a1618")),
+           "gray": (("#55617a", "#a5b0c0"), ("#e2e8f2", "#1b2532"))}
 SANS = "DejaVu Sans, Arial, Helvetica, sans-serif"
 MONO = "DejaVu Sans Mono, Consolas, Menlo, monospace"
+
+
+def _paint(**colors: tuple[str, str]) -> str:
+    """SVG attributes for these colour pairs. The figure follows the page's light or dark theme; a viewer that
+    does not know light-dark() ignores the style and shows the light colour."""
+    attributes = " ".join(f'{name}="{light}"' for name, (light, _) in colors.items())
+    style = ";".join(f"{name}:light-dark({light},{dark})" for name, (light, dark) in colors.items())
+    return f'{attributes} style="{style}"'
+
+
+def _ink(color: str) -> tuple[str, str]:
+    """The colour pair for text and lines."""
+    return PALETTE[color] if color in ("fg", "muted", "line") else PALETTE[color][0]
 
 
 def _esc(s) -> str:
@@ -198,8 +216,8 @@ def _esc(s) -> str:
 
 
 class Figure:
-    """A small SVG diagram on a light panel (readable in dark mode too). Text is checked against its box, so
-    overflowing labels raise instead of reaching the guide. Keep width at most 800 and text at least 14."""
+    """A small SVG diagram on a panel, in the light or dark colours of the page. Text is checked against its box,
+    so overflowing labels raise instead of reaching the guide. Keep width at most 800 and text at least 14."""
 
     def __init__(self, width: int, height: int, title: str, desc: str):
         self.w, self.h, self.title, self.desc = width, height, title, desc
@@ -212,21 +230,21 @@ class Figure:
     def text(self, x, y, s, size=15, anchor="start", bold=False, mono=False, color="fg", italic=False):
         if size < 12:
             raise ValueError(f"text {s!r}: size {size} is too small to read; use 12 or more")
-        fill = PALETTE[color] if color in ("fg", "muted") else PALETTE[color][0]
         w = self.text_width(s, size, mono)
         left = x - (w if anchor == "end" else w / 2 if anchor == "middle" else 0)
         if left < 0 or left + w > self.w:
             raise ValueError(f"text {s!r} runs past the figure edge (width {self.w})")
         s2 = _esc(s).replace(" ", " ") if mono else _esc(s)
         self.items.append(f'<text x="{x}" y="{y}" font-family="{MONO if mono else SANS}" font-size="{size}" '
-                          f'text-anchor="{anchor}" fill="{fill}"' + (' font-weight="700"' if bold else "")
+                          f'text-anchor="{anchor}" {_paint(fill=_ink(color))}'
+                          + (' font-weight="700"' if bold else "")
                           + (' font-style="italic"' if italic else "") + f">{s2}</text>")
 
     def box(self, x, y, w, h, lines, color="gray", size=15, mono=False, bold=False, rx=6):
         """A filled box with one or more centred text lines (a string with \\n, or a list)."""
         stroke, fill = PALETTE[color]
-        self.items.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" '
-                          f'stroke="{stroke}" stroke-width="1.5"/>')
+        self.items.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" '
+                          f'{_paint(fill=fill, stroke=stroke)} stroke-width="1.5"/>')
         rows = lines.split("\n") if isinstance(lines, str) else list(lines)
         lh = size * 1.3
         if len(rows) * lh > h - 6:
@@ -238,8 +256,8 @@ class Figure:
             self.text(x + w / 2, round(top + i * lh, 1), row, size, "middle", bold, mono)
 
     def line(self, x1, y1, x2, y2, color="fg", width=2, dashed=False, arrow=False):
-        stroke = PALETTE[color] if color in ("fg", "muted", "line") else PALETTE[color][0]
-        self.items.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{stroke}" stroke-width="{width}"'
+        self.items.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" {_paint(stroke=_ink(color))} '
+                          f'stroke-width="{width}"'
                           + (' stroke-dasharray="6 4"' if dashed else "") + (' marker-end="url(#arrow)"' if arrow else "")
                           + "/>")
 
@@ -248,10 +266,11 @@ class Figure:
 
     def svg(self) -> str:
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" width="{self.w}" '
-                f'height="{self.h}" role="img"><title>{_esc(self.title)}</title><desc>{_esc(self.desc)}</desc>'
+                f'height="{self.h}" role="img" style="color-scheme:light dark">'
+                f'<title>{_esc(self.title)}</title><desc>{_esc(self.desc)}</desc>'
                 '<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
-                f'orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{PALETTE["fg"]}"/></marker></defs>'
-                f'<rect width="{self.w}" height="{self.h}" rx="8" fill="{PALETTE["bg"]}"/>'
+                f'orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" {_paint(fill=PALETTE["fg"])}/></marker></defs>'
+                f'<rect width="{self.w}" height="{self.h}" {_paint(fill=PALETTE["bg"])}/>'
                 + "".join(self.items) + "</svg>")
 
 

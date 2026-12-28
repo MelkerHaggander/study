@@ -21,7 +21,7 @@ Output details (CSP forbids style attributes):
   label stands alone ("Table 3").
 * code blocks: ``<div class="code-wrap" tabindex="0" role="region"
   aria-label="region_code: LANG"><pre><code class="language-LANG">``; without a
-  language the label is ``region_code`` alone.
+  language the label is ``region_code`` alone. ``highlight.py`` adds the spans for colours and line numbers.
 * prose headings: shifted below the container heading level, keeping their
   relative structure (the highest prose heading becomes container + 1), clamped
   to h6, without IDs.
@@ -37,6 +37,7 @@ import re
 from typing import Iterable, Mapping
 
 from .deps import ensure_dependencies
+from .highlight import code_html
 from .issues import Issue, pointer
 
 _ALIGN = {"text-align:left": "align-left", "text-align:center": "align-center", "text-align:right": "align-right"}
@@ -201,4 +202,4 @@ def _code_wrap(content: str, info: str, code_label: str) -> str:
     label = esc(f"{code_label}: {lang}" if lang else code_label)
     cls = f' class="language-{lang}"' if lang else ""
     return (f'<div class="code-wrap" tabindex="0" role="region" aria-label="{label}">'
-            f"<pre><code{cls}>{esc(content)}</code></pre></div>\n")
+            f"<pre><code{cls}>{code_html(content, lang)}</code></pre></div>\n")

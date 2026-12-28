@@ -2,6 +2,7 @@
   "name": "study-skill-tests",
   "description": "Browser tests of the study skill. The skill itself needs nothing from npm.",
   "private": true,
+  "author": "Melker Häggander (https://github.com/MelkerHaggander)",
   "license": "MIT",
   "engines": {
     "node": ">=22"

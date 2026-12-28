@@ -12,6 +12,7 @@ import pytest
 from conftest import SKILL
 
 import author
+from studykit.assets import check_svg
 
 @pytest.fixture(autouse=True)
 def cache_in_tmp(tmp_path, monkeypatch):
@@ -117,6 +118,19 @@ def test_a_figure_label_that_does_not_fit_stops_the_script():
     figure = author.Figure(200, 100, "Box", "One box.")
     with pytest.raises(ValueError, match="wider than its box"):
         figure.box(10, 10, 60, 30, "a label that is far too long")
+
+
+def test_a_figure_has_light_and_dark_colours_and_passes_the_image_check():
+    figure = author.Figure(300, 200, "Box", "One box and an arrow.")
+    figure.box(10, 10, 100, 40, "a", color="blue")
+    figure.text(20, 100, "note", color="red")
+    figure.arrow(110, 30, 200, 30)
+    svg = figure.svg()
+    assert check_svg(svg.encode()) == []
+    for tag in re.findall(r"<(?:rect|text|line|path) [^>]*>", svg):
+        attributes = dict(re.findall(r'(fill|stroke)="(#[0-9a-f]{6})"', tag))
+        style = dict(re.findall(r"(fill|stroke):light-dark\((#[0-9a-f]{6},#[0-9a-f]{6})\)", tag))
+        assert attributes and {name: pair.split(",")[0] for name, pair in style.items()} == attributes, tag
 
 
 def test_the_documented_script_runs(tmp_path):

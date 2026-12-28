@@ -17,7 +17,8 @@ npx playwright install chromium
 1. Claude follows `study/SKILL.md` and loads the files in `study/references/` that the request needs.
 2. Claude writes the course as a Python script. The helper `study/scripts/author.py` turns it into course JSON.
 3. `validate_study.py --content` checks the JSON against `assets/content-schema.json` and the content rules.
-4. `build_study.py` puts the course and `styles.css` into `study-template.html`, which holds the page and its program.
+4. `build_study.py` puts the course, `styles.css` and the heading font into `study-template.html`, which holds the page
+   and its program.
 5. `validate_study.py --html` checks the finished file: structure, links and that it loads nothing from outside.
 
 The code behind steps 3 to 5 is in `study/scripts/studykit/`. Do not edit `study/scripts/_vendor/`.
@@ -47,8 +48,8 @@ Claude's plugin directory. These files are not in the ZIP file. Check the plugin
 claude plugin validate --profile directory ./study
 ```
 
-For a new version, raise `version` in `plugin.json` and `STUDYKIT_VERSION` in `study/scripts/studykit/__init__.py`. A test
-checks that they match.
+For a new version, raise `version` in `plugin.json` and in `study/SKILL.md`, and `STUDYKIT_VERSION` in
+`study/scripts/studykit/__init__.py`. A test checks that they match.
 
 ## Rules
 
@@ -56,6 +57,8 @@ checks that they match.
 - `SKILL.md` stays short. Details go in the reference file that Claude loads for that task.
 - A new content rule needs an error code, a message that says how to fix the problem, and a test.
 - The scripts use only Python's standard library and the bundled packages.
+- Light and dark mode have the same design. Only the colors differ, and they are all at the top of `styles.css`. Tests
+  check this.
 - The program of a guide stays inside `study-template.html`. As a separate `app.js` it set off a false alarm in Microsoft
   Defender when people downloaded the ZIP file.
 - `docs/state-schema.json` describes saved progress and backups. If you change the format, raise `STATE_SCHEMA_VERSION`

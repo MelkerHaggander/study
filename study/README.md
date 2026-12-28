@@ -41,7 +41,9 @@ Claude can be wrong. Check important facts against the sources in the guide.
 
 MIT. The plugin includes [markdown-it-py](https://github.com/executablebooks/markdown-it-py) and
 [mdurl](https://github.com/executablebooks/mdurl), which are also under the MIT license. Their licenses are in
-`scripts/_vendor/licenses`.
+`scripts/_vendor/licenses`. The headings of a guide use letters from
+[Source Serif 4](https://github.com/adobe-fonts/source-serif) by Adobe, under the SIL Open Font License in
+`assets/fonts/OFL.txt`.
 
-Study is an independent project. It is not made by Anthropic. The source code is on
-[GitHub](https://github.com/MelkerHaggander/study).
+Study is made by [Melker Häggander](https://github.com/MelkerHaggander). It is an independent project and not made by
+Anthropic. The source code is on [GitHub](https://github.com/MelkerHaggander/study).

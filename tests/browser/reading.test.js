@@ -98,6 +98,49 @@ for (const dark of [false, true]) {
   });
 }
 
+// The place, size, typeface and frame of every element.
+function shapes() {
+  return [...document.body.querySelectorAll('*')].map((el) => {
+    const r = el.getBoundingClientRect();
+    const s = getComputedStyle(el);
+    return [el.tagName, el.id || el.className, r.x, r.y, r.width, r.height, s.font, s.borderWidth, s.borderStyle, s.borderRadius].join(' ');
+  });
+}
+
+test('light and dark mode have the same design: only the colours differ', async (t) => {
+  for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
+    const [light, dark] = await Promise.all([false, true].map((mode) => open(t, guide('example'), { dark: mode, viewport })));
+    await Promise.all([light, dark].map((page) => page.evaluate(openEverything)));
+    assert.notEqual(await light.evaluate(() => getComputedStyle(document.body).backgroundColor),
+      await dark.evaluate(() => getComputedStyle(document.body).backgroundColor));
+    assert.deepEqual(await dark.evaluate(shapes), await light.evaluate(shapes), viewport.width + ' px');
+  }
+});
+
+test('headings use the font inside the file', async (t) => {
+  const page = await open(t, guide('example'));
+  const [status, family] = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return [[...document.fonts].map((f) => f.family.replaceAll('"', '') + ' ' + f.status), getComputedStyle(document.querySelector('h1')).fontFamily];
+  });
+  assert.deepEqual(status, ['Study Serif loaded']);
+  assert.match(family, /^"Study Serif"/);
+});
+
+test('copied code is the code, without line numbers', async (t) => {
+  const source = 'def reminder():\n    print("Water the plants")\n\nreminder()  # <- the call';
+  const g = guide('example', (course) => {
+    course.modules[0].theory_sections[0].body_md = '```python\n' + source + '\n```';
+  }, 'copied-code');
+  const page = await open(t, g);
+  const copied = await page.evaluate(() => {
+    const block = document.querySelector('.theory .code-wrap pre');
+    getSelection().selectAllChildren(block);
+    return [getSelection().toString(), block.querySelectorAll('.line').length];
+  });
+  assert.deepEqual([copied[0].trimEnd(), copied[1]], [source, 4]);
+});
+
 test('the contents list folds, follows its links and opens on a phone', async (t) => {
   const g = guide('exam-en');
   const page = await open(t, g);

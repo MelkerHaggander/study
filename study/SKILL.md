@@ -2,6 +2,9 @@
 name: study
 description: Creates a personalized offline HTML study guide with theory, teach-back and exercises, a timed exam or a project. Also reviews feedback reports exported from a Study guide.
 license: MIT
+metadata:
+  author: Melker Häggander
+  version: "1.1.0"
 ---
 
 # Study

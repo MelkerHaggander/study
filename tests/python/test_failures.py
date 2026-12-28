@@ -246,6 +246,14 @@ def _label_registry_version(skill):
     path.write_text(json.dumps(reg), encoding="utf-8")
 
 
+def _drop_font(skill):
+    (skill / "assets" / "fonts" / "study-serif-bold.woff2").unlink()
+
+
+def _font_of_another_kind(skill):
+    (skill / "assets" / "fonts" / "study-serif-bold.woff2").write_bytes(b"\x00\x01\x00\x00 a TrueType font")
+
+
 @pytest.mark.parametrize("damage, code", [
     (_break_template_token, "env.template"),
     (_drop_template, "env.package_file_missing"),
@@ -254,6 +262,8 @@ def _label_registry_version(skill):
     (_script_end_in_app, "env.package_file_invalid"),
     (_second_script_after_app, "env.package_file_invalid"),
     (_label_registry_version, "env.package_file_invalid"),
+    (_drop_font, "env.package_file_missing"),
+    (_font_of_another_kind, "env.package_file_invalid"),
 ], ids=lambda v: v.__name__.lstrip("_") if callable(v) else v)
 def test_broken_package_files_exit_3_and_keep_the_output(damage, code, tmp_path):
     skill = copy_skill(tmp_path, drop=())

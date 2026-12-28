@@ -1,10 +1,11 @@
-"""Loading of the skill's own package files (schemas, label registry, template with its program, styles).
+"""Loading of the skill's own package files (schemas, label registry, template with its program, styles, font).
 
 Problems with these files are environment errors (exit 3): the course author
 cannot repair them, the skill package must be restored.
 """
 from __future__ import annotations
 
+import base64
 import functools
 import json
 import re
@@ -14,15 +15,19 @@ from . import TEMPLATE_VERSION, paths
 from .issues import env_error
 
 
-def _read_text(path: Path) -> str:
+def _read_bytes(path: Path) -> bytes:
     try:
-        data = path.read_bytes()
+        return path.read_bytes()
     except FileNotFoundError:
         raise env_error("env.package_file_missing",
                         f"The package file {paths.display(path)} is missing. Restore the complete skill package.") from None
     except OSError as exc:
         raise env_error("env.package_file_missing",
                         f"The package file {paths.display(path)} cannot be read: {exc.strerror or exc}.") from None
+
+
+def _read_text(path: Path) -> str:
+    data = _read_bytes(path)
     if data.startswith(b"\xef\xbb\xbf"):
         data = data[3:]
     try:
@@ -117,8 +122,16 @@ def program_text(template: str) -> str:
 
 
 def styles_text() -> str:
+    """styles.css with the heading font inside, so that headings look the same on every device and offline."""
     text = _normalize_text(_read_text(paths.STYLES_CSS))
     if "</style" in text.lower():
         raise env_error("env.package_file_invalid",
                         f"{paths.display(paths.STYLES_CSS)} contains '</style', which would end the style element early.")
-    return text
+    font = _read_bytes(paths.HEADING_FONT)
+    if not font.startswith(b"wOF2"):
+        raise env_error("env.package_file_invalid",
+                        f"The package file {paths.display(paths.HEADING_FONT)} is not a WOFF2 font. Restore it from the skill "
+                        "package.")
+    return (text.rstrip("\n") + "\n\n/* Letters from Source Serif 4 Bold by Adobe, SIL Open Font License 1.1. */\n"
+            '@font-face { font-family: "Study Serif"; font-weight: 700; font-display: swap; '
+            f'src: url("data:font/woff2;base64,{base64.b64encode(font).decode("ascii")}") format("woff2"); }}\n')

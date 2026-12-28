@@ -17,7 +17,7 @@ ISSUE_KEYS = {"code", "object_id", "field_path", "message"}
 def read_report(path) -> dict:
     rep = json.loads(path.read_text(encoding="utf-8"))
     assert set(rep) == REPORT_KEYS
-    assert isinstance(rep["tool"], str) and rep["tool_version"] == "1.0.0"
+    assert isinstance(rep["tool"], str) and rep["tool_version"] == "1.1.0"
     assert isinstance(rep["ok"], bool)
     assert rep["error_count"] == len(rep["errors"]) and rep["warning_count"] == len(rep["warnings"])
     assert SUMMARY_KEYS <= set(rep["summary"])

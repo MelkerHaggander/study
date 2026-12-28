@@ -15,7 +15,7 @@ and gives you one HTML file. Open it in your browser and study without internet.
 <a href="https://melkerhaggander.github.io/study/examples/python-functions.html">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/guide-dark.png">
-  <img src="docs/images/guide-light.png" alt="A guide on Python functions. The contents are on the left. The section on return has a table, a diagram and a worked example." width="100%">
+  <img src="docs/images/guide-light.png" alt="A guide on Python functions. The contents are on the left. The first section has two numbered steps and a worked example in color with line numbers." width="100%">
 </picture>
 </a>
 </p>
@@ -138,6 +138,9 @@ Do you want to change something? Read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 [MIT](LICENSE). The skill includes [markdown-it-py](https://github.com/executablebooks/markdown-it-py) and
 [mdurl](https://github.com/executablebooks/mdurl), which are also under the MIT license. Their licenses are in
-`study/scripts/_vendor/licenses`.
+`study/scripts/_vendor/licenses`. The headings of a guide use letters from
+[Source Serif 4](https://github.com/adobe-fonts/source-serif) by Adobe, under the SIL Open Font License in
+`study/assets/fonts/OFL.txt`.
 
-Study is an independent project. It is not made by Anthropic.
+Study is made by [Melker Häggander](https://github.com/MelkerHaggander). It is an independent project and not made by
+Anthropic.

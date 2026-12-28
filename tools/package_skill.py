@@ -38,7 +38,7 @@ def faults(files: dict[str, bytes]) -> list[str]:
     head = re.match(r"---\n(.*?)\n---\n", main, re.S)
     if not head:
         return ["SKILL.md does not start with frontmatter"]
-    fields = dict(line.split(": ", 1) for line in head.group(1).splitlines())
+    fields = dict(re.findall(r"^([\w-]+): (.+)$", head.group(1), re.M))
     description = fields.get("description", "")
     found = []
     if fields.get("name") != SKILL.name:

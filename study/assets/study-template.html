@@ -4115,7 +4115,7 @@
         });
         toc.insertBefore(toggle, toc.firstChild);
       }
-      // Each nested list (a module's parts, the final review's parts) starts folded. The button before the link
+      // Each nested list (a module's parts, the final review's parts) starts folded. The button after the link
       // opens and closes it; following the link opens it too, so the parts show where the learner arrives.
       var seq = 0;
       each(toc.querySelectorAll('.toc-list > li'), function (li) {
@@ -4135,7 +4135,7 @@
         }
         li.classList.add('has-sub');
         toc.classList.add('has-folds');
-        li.insertBefore(btn, link);
+        link.after(btn);
         setOpen(false);
         btn.addEventListener('click', function () {
           setOpen(sub.hidden);
@@ -4147,10 +4147,10 @@
       app.tocMark = tocMarker(toc);
     }
 
-    // Marks where the learner is in the contents (aria-current, which styles.css shows in bold): the part whose
-    // start was passed last, down to the theory section. In a folded list the title above it takes the mark. A
-    // part reached through a link keeps the mark until the learner scrolls on, also where the page ends before
-    // that part can reach the top.
+    // Marks where the learner is in the contents (aria-current, which styles.css shows in bold and in the accent
+    // colour): the part whose start was passed last, down to the theory section. In a folded list the title above
+    // it takes the mark. A part reached through a link keeps the mark until the learner scrolls on, also where the
+    // page ends before that part can reach the top.
     function tocMarker(toc) {
       var root = doc.documentElement;
       var parts = [];

@@ -135,7 +135,7 @@ A section's tasks are checks, shown after its teaching. A module's tasks are exe
 | --- | --- |
 | `example(src, inputs=None, expect=None)`, `run(src, inputs=None)` | Real output of Python code; `inputs` feed `input()`. The environment variable `STUDY_PYTHONS=/path/a,/path/b` compares interpreters. |
 | `code(src, lang)`, `text(s)`, `md(s)`, `duration(minutes)` | Markdown helpers. |
-| `Figure(w, h, title, desc)` with `.box(x, y, w, h, text, color=, mono=)`, `.text(...)`, `.arrow(...)`, `.line(...)` | Colors: blue, orange, green, red, gray. Width up to 800, text 14 or larger. |
+| `Figure(w, h, title, desc)` with `.box(x, y, w, h, text, color=, mono=)`, `.text(...)`, `.arrow(...)`, `.line(...)` | Colors: blue, orange, green, red, gray. They follow the page's light or dark mode. Width up to 800, text 14 or larger. |
 
 ## What the helper fills in
 

@@ -40,7 +40,7 @@ def csp(program: str, styles: str) -> str:
     return ("default-src 'none'; "
             f"script-src '{csp_hash(program)}'; "
             f"style-src '{csp_hash(styles)}'; "
-            "img-src data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; "
+            "img-src data:; connect-src 'none'; font-src data:; media-src 'none'; object-src 'none'; "
             "frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'")
 
 

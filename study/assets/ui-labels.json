@@ -1,6 +1,6 @@
 {
   "registry_version": "1.0.0",
-  "template_version": "1.2.0",
+  "template_version": "1.3.0",
   "notes": "Every learner-facing application string. A course's ui_labels must contain exactly these keys, each a non-empty string containing exactly the listed {placeholders}. Copy a baseline dictionary for en or sv (assemble_course.py can insert it); write a complete dictionary for any other language.",
   "keys": {
     "app_name": [],

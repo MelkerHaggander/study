@@ -232,10 +232,10 @@ class Renderer:
 
     # ------------------------------------------------------------------- toc
     def toc(self) -> str:
-        """Contents without numbers: the main parts at the top level (larger, in the accent colour), a module's
-        stages and theory sections and the final review's parts in nested lists below them. The guide's
-        program folds each nested list away behind a button and marks the part on screen; without JavaScript every
-        list shows."""
+        """Contents without numbers: the main parts at the top level, a module's stages and the final review's
+        parts in nested lists below them, and the theory sections on a tree below their stage. The guide's program
+        folds each nested list away behind a button and marks the part on screen; without JavaScript every list
+        shows."""
         def li(href: str, text: str, sub: list[str] | None = None) -> str:
             nested = f'<ul class="toc-sub">{"".join(sub)}</ul>' if sub else ""
             return f'<li><a href="#{esc(href)}">{text}</a>{nested}</li>'

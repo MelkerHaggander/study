@@ -1,41 +1,90 @@
-/* Study guide styles. No imports, no external resources. */
+/* Study guide styles. No imports, no external resources.
+   One design for light and dark: every size, shape and icon is shared, and only the colours in the first two
+   blocks differ. The build adds the heading font from assets/fonts at the end of this file. */
 
 :root {
-  --bg: #d6d2c9;
-  --surface: #e9e5dd;
-  --fg: #1d2126;
-  --muted: #4b525c;
-  --line: #bab3a7;
-  --soft: #e0dbd2;
-  --accent: #295a89;
-  --accent-fg: #ffffff;
-  --focus: #b4530a;
-  --ok: #1d6b35;
-  --bad: #a3221b;
-  --warn: #7a5200;
-  --info: #23527c;
-  --code-bg: #dcd7cd;
-  --radius: 6px;
-  --measure: 100%;
+  --bg: #ffffff;
+  --fg: #0b1020;
+  --muted: #4a5569;
+  --line: #e4e9f2; /* hairlines between the parts of the page */
+  --edge: #d3dff2; /* the frame of a box */
+  --tree: #b9c5d8; /* the lines of the contents tree */
+  --field: #7685a0; /* the frame of a text field: 3:1 against the page */
+  --panel: #f2f6fc; /* examples, checks and other boxes */
+  --well: #e9eff9; /* code inside a box */
+  --callout: #ebf3fe;
+  --tint: #e2ecfe; /* labels, number badges and the marked title in the contents */
+  --pill: #e2ecfe; /* code inside a sentence */
+  --accent: #0a3fd2;
+  --bar: #0b57ec;
+  --fill: #0a47dc; /* the main button */
+  --on-fill: #ffffff;
+  --focus: #0b57ec;
+  --ok: #12652f;
+  --ok-bg: #e7f6ec;
+  --bad: #ab1f1b;
+  --bad-bg: #fdeceb;
+  --warn: #855300;
+  --warn-bg: #fdf4e1;
+  --keyword: #0a3fd2;
+  --name: #7b1fa2;
+  --string: #0b5d1e;
+  --comment: #55617a;
   color-scheme: light dark;
+
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Study Serif", Cambria, Charter, "Noto Serif", Georgia, serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --page: 82.25rem; /* the contents and the text together */
+  --side: 1rem; /* the space beside the page */
+  --measure: 54rem; /* the longest line of running text */
+  --radius: 0.5rem;
+  --radius-box: 0.75rem;
+
+  --i-book: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11.2 6C9 4.6 5.8 4 2 4.3v14.4c3.8-.3 7 .3 9.2 1.7zM12.8 6C15 4.6 18.2 4 22 4.3v14.4c-3.8-.3-7 .3-9.2 1.7z'/%3E%3C/svg%3E");
+  --i-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 13l5.5 5.5L20.5 6'/%3E%3C/svg%3E");
+  --i-pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1.2-4.8L16.4 4a2.2 2.2 0 0 1 3.1 0l.5.5a2.2 2.2 0 0 1 0 3.1L8.8 18.8zM14 6.4l3.6 3.6'/%3E%3C/svg%3E");
+  --i-again: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.5-5.8L20 8.5M20 3.5v5h-5'/%3E%3C/svg%3E");
+  --i-speech: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 4h13A2.5 2.5 0 0 1 21 6.5v7a2.5 2.5 0 0 1-2.5 2.5H12l-5 4v-4H5.5A2.5 2.5 0 0 1 3 13.5v-7A2.5 2.5 0 0 1 5.5 4z'/%3E%3C/svg%3E");
+  --i-question: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M9.3 9.4a2.8 2.8 0 1 1 4.2 2.5c-1 .6-1.5 1.1-1.5 2.1M12 17.3v.1'/%3E%3C/svg%3E");
+  --i-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6.8v6.4' stroke-width='2.2'/%3E%3Cpath d='M12 16.9v.1' stroke-width='2.7'/%3E%3C/svg%3E");
+  --i-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E");
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #14161a;
-    --surface: #1d2025;
-    --fg: #e4e6ea;
-    --muted: #a7afba;
-    --line: #3a4049;
-    --soft: #252930;
-    --accent: #7fb0f0;
-    --accent-fg: #0d1117;
-    --focus: #ffb366;
-    --ok: #7ed29a;
-    --bad: #ff8f87;
-    --warn: #f0c46b;
-    --info: #9cc3ec;
-    --code-bg: #23272d;
+    --bg: #05090d;
+    --fg: #f2f5fa;
+    --muted: #a5b0c0;
+    --line: #1b232c;
+    --edge: #212c39;
+    --tree: #3d4855;
+    --field: #66758a;
+    --panel: #0c141d;
+    --well: #080f16;
+    --callout: #0a1b31;
+    --tint: #082e66;
+    --pill: #0c2547;
+    --accent: #79bbff;
+    --bar: #408fee;
+    --fill: #1c60d2;
+    --focus: #79bbff;
+    --ok: #7fd99b;
+    --ok-bg: #0b2015;
+    --bad: #ff9a92;
+    --bad-bg: #2a1112;
+    --warn: #f2c469;
+    --warn-bg: #251a08;
+    --keyword: #5cb0ff;
+    --name: #cd95f0;
+    --string: #97de63;
+    --comment: #93a0b1;
+  }
+}
+
+@media (min-width: 900px) {
+  :root {
+    --side: 2rem;
   }
 }
 
@@ -52,9 +101,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  /* Link targets and focused elements stop below the sticky status bar (WCAG 2.4.11). app.js keeps
+  /* Link targets and focused elements stop below the sticky status bar (WCAG 2.4.11). The program keeps
      --study-statusbar-h at the bar's measured height; the fallback covers a one-line bar. */
-  scroll-padding-top: calc(var(--study-statusbar-h, 2.5rem) + 0.75rem);
+  scroll-padding-top: calc(var(--study-statusbar-h, 2.25rem) + 1rem);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -67,14 +116,15 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 1rem;
-  line-height: 1.6;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
   overflow-wrap: break-word;
 }
 
 a {
   color: var(--accent);
+  text-underline-offset: 0.15em;
 }
 
 a:hover {
@@ -84,6 +134,10 @@ a:hover {
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
+}
+
+a:focus-visible {
+  border-radius: 4px;
 }
 
 [tabindex="-1"]:focus:not(:focus-visible) {
@@ -105,12 +159,12 @@ a:hover {
 
 .skip-link {
   position: absolute;
-  left: 1rem;
+  inset-inline-start: 1rem;
   top: -10rem;
   z-index: 50;
   padding: 0.5rem 1rem;
-  background: var(--accent);
-  color: var(--accent-fg);
+  background: var(--fill);
+  color: var(--on-fill);
   border-radius: var(--radius);
 }
 
@@ -129,19 +183,67 @@ a:hover {
   }
 }
 
+/* ------------------------------------------------------------ icons */
+/* A drawing cuts the shape out of the text colour, so every icon follows the colour of its label. */
+
+.app-name::before,
+.task-title::before,
+.teach-back > h4::before,
+.misconception::before,
+.toc-toggle::after,
+.toc-expand::before {
+  content: "";
+  flex: none;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.app-name {
+  --icon: var(--i-book);
+}
+
+.task-title {
+  --icon: var(--i-pencil);
+}
+
+[data-task-role="microcheck"] > .task-title {
+  --icon: var(--i-check);
+}
+
+[data-task-role="recall"] > .task-title {
+  --icon: var(--i-again);
+}
+
+[data-assessment-id] > .task-title {
+  --icon: var(--i-question);
+}
+
+.teach-back {
+  --icon: var(--i-speech);
+}
+
+.misconception {
+  --icon: var(--i-alert);
+}
+
+.toc-toggle,
+.toc-expand {
+  --icon: var(--i-chevron);
+}
+
 /* ------------------------------------------------------------ banners and status */
 
 .nojs-banner,
 .app-error {
   margin: 0;
-  padding: 0.75rem 1rem;
-  border-bottom: 2px solid var(--line);
-  background: var(--soft);
+  padding: 0.75rem max(var(--side), (100% - var(--page)) / 2);
+  border-bottom: 1px solid var(--edge);
+  background: var(--callout);
 }
 
 .app-error {
   border: 2px solid var(--bad);
-  color: var(--fg);
 }
 
 .statusbar {
@@ -151,12 +253,31 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 0.25rem 1rem;
-  padding: 0.4rem 1rem;
+  min-height: 2.25rem;
+  padding: 0.3rem max(var(--side), (100% - var(--page)) / 2);
   background: var(--bg);
   border-bottom: 1px solid var(--line);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: var(--muted);
+}
+
+/* At the top of the page the bar has no edge. It appears when text starts to pass below the bar. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .statusbar {
+      animation: bar-edge linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 1.5rem;
+    }
+  }
+}
+
+@keyframes bar-edge {
+  from {
+    border-bottom-color: transparent;
+  }
 }
 
 .status-text {
@@ -164,35 +285,78 @@ a:hover {
 }
 
 .timerbar {
-  margin-left: auto;
-  padding: 0.15rem 0.6rem;
-  border: 2px solid var(--fg);
+  padding: 0.1rem 0.75rem;
   border-radius: var(--radius);
-  color: var(--fg);
+  background: var(--tint);
+  color: var(--accent);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
-/* ------------------------------------------------------------ layout */
+/* ------------------------------------------------------------ page */
 
-.site-header {
-  padding: 1rem 1rem 0.5rem;
+.site-header,
+.layout {
+  max-width: calc(var(--page) + 2 * var(--side));
+  margin: 0 auto;
+  padding: 0 var(--side);
 }
 
-.app-name {
+.site-header::after {
+  content: "";
+  display: block;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--serif);
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* Labels beside a title: what this page, module or stage is. */
+.app-name,
+.module-position,
+.stage-n {
+  background: var(--tint);
+  color: var(--accent);
+  font-family: var(--sans);
+  font-weight: 600;
+}
+
+.app-name,
+.module-position {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
   margin: 0;
-  color: var(--muted);
-  font-size: 0.9rem;
+  padding: 0.2rem 0.75rem;
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+}
+
+.app-name::before {
+  width: 1.2rem;
+  height: 1.2rem;
 }
 
 .course-title {
-  margin: 0.2rem 0 0.5rem;
+  margin: 0.4rem 0 0;
   font-size: 1.9rem;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
 .layout {
-  padding: 0 1rem 3rem;
+  padding-top: 1.25rem;
+  padding-bottom: 4rem;
 }
 
 main {
@@ -203,23 +367,44 @@ main:focus {
   outline: none;
 }
 
-.toc {
-  margin: 0 0 1.5rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--soft);
+@media (min-width: 900px) {
+  body {
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  .course-title {
+    font-size: 2.65rem;
+  }
+
+  .site-header::after {
+    margin-top: 2rem;
+  }
+
+  /* The contents, a line down the page and the text. */
+  .layout {
+    display: grid;
+    grid-template-columns: clamp(14.5rem, 24vw, 18.75rem) minmax(0, 1fr);
+    column-gap: 1.4rem;
+    padding-top: 2.25rem;
+  }
+
+  main {
+    padding-inline-start: clamp(1.75rem, 3.2vw, 3rem);
+    border-inline-start: 1px solid var(--line);
+  }
 }
+
+/* ------------------------------------------------------------ contents */
+/* The main parts stand under each other, a module's stages slightly in, and the theory sections hang on a tree.
+   The part the learner is on has the accent colour (the program marks it with aria-current), and its main title
+   keeps a tinted row with a bar beside it. The button at the end of a row folds the parts below it. */
 
 .toc h2 {
-  margin: 0 0 0.5rem;
-  font-size: 1.05rem;
+  margin: 0 0 0.9rem;
+  font-size: 1.7rem;
 }
 
-/* Contents: no numbers. The main parts are larger and in the accent colour; a module's stages are in the text
-   colour and its theory sections smaller and muted, each level indented along a guide line. Only the part the
-   learner is on is bold (app.js marks it with aria-current). app.js folds every nested list behind a button
-   (.toc-expand) that turns its arrow when open. */
 .toc-list,
 .toc-sub {
   list-style: none;
@@ -228,110 +413,188 @@ main:focus {
 }
 
 .toc-list a {
+  position: relative;
+  display: block;
+  color: var(--fg);
+  line-height: 1.35;
   text-decoration: none;
 }
 
-.toc-list a:hover,
-.toc-list a:focus-visible {
-  text-decoration: underline;
-}
-
-.toc-list > li {
-  margin: 0.55rem 0;
-}
-
 .toc-list > li > a {
+  margin-inline-start: -0.4rem;
+  padding: 0.53rem 0.4rem;
+  border-radius: var(--radius);
+  font-size: 1.0625rem;
+}
+
+.toc-list a:hover {
   color: var(--accent);
-  font-size: 1.05rem;
-  line-height: 1.35;
+}
+
+.toc-list a[aria-current="location"] {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.toc-list > li > a[aria-current="location"] {
+  background: var(--tint);
+}
+
+.toc-list > li:has(.toc-sub [aria-current="location"]) > a {
+  background: var(--tint);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.toc-list > li > a::before {
+  position: absolute;
+  inset-block: 0.35rem;
+  inset-inline-start: -0.72rem;
+  width: 5px;
+  border-radius: 3px;
+  background: var(--bar);
+}
+
+.toc-list > li > a[aria-current="location"]::before {
+  content: "";
+}
+
+.toc-list > li:has(.toc-sub [aria-current="location"]) > a::before {
+  content: "";
 }
 
 .toc-sub {
-  margin: 0.3rem 0 0.4rem 0.2rem;
-  padding-left: 0.75rem;
-  border-left: 2px solid var(--line);
+  margin: 0.15rem 0 0.5rem;
 }
 
 .toc-sub > li {
-  margin: 0.2rem 0;
+  position: relative;
+  padding-inline-start: 0.45rem;
 }
 
 .toc-sub > li > a {
-  color: var(--fg);
-  font-size: 0.93rem;
+  padding: 0.3rem 0;
+  font-size: 1rem;
 }
 
+/* The tree: a line down the side, a branch to each title and a round corner at the last one. */
 .toc-sub .toc-sub {
-  border-left-style: dotted;
+  margin-block: 0 0.35rem;
+  margin-inline: 0.85rem 0;
 }
 
-.toc-sub .toc-sub > li > a {
-  color: var(--muted);
-  font-size: 0.88rem;
+.toc-sub .toc-sub > li {
+  padding-inline-start: 1.35rem;
+}
+
+.toc-sub .toc-sub > li::before,
+.toc-sub .toc-sub > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  border: 0 solid var(--tree);
+  border-inline-start-width: 1.5px;
+}
+
+.toc-sub .toc-sub > li::before {
+  width: 0.7rem;
+  height: 1rem;
+  border-block-end-width: 1.5px;
+}
+
+.toc-sub .toc-sub > li:last-child::before {
+  border-end-start-radius: 0.4rem;
+}
+
+.toc-sub .toc-sub > li:not(:last-child)::after {
+  bottom: 0;
 }
 
 .toc-list > li.has-sub {
   display: grid;
-  grid-template-columns: 1.6rem minmax(0, 1fr);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) 2.25rem;
+}
+
+.toc-list > li.has-sub > a {
+  grid-area: 1 / 1 / 2 / 3;
+  padding-inline-end: 2.4rem;
 }
 
 .toc-list > li.has-sub > .toc-sub {
-  grid-column: 2;
-}
-
-/* With the fold buttons in place, every main title starts in the same column. */
-.toc.has-folds .toc-list > li:not(.has-sub) {
-  padding-left: 1.6rem;
-}
-
-.toc-sub > li {
-  line-height: 1.35;
+  grid-column: 1 / -1;
 }
 
 .toc-expand {
-  width: 1.5rem;
-  height: 1.5rem;
-  min-height: 1.5rem;
-  margin: 0 0.1rem 0 0;
+  grid-area: 1 / 2;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  min-height: 0;
+  margin: 0.31rem 0 0;
   padding: 0;
   border: 0;
-  border-radius: 4px;
+  border-radius: 6px;
   background: transparent;
-  color: var(--accent);
-  font: inherit;
-  line-height: 1;
+  color: var(--muted);
   cursor: pointer;
 }
 
 .toc-expand::before {
-  content: "\25B8";
-  content: "\25B8" / "";
-  display: inline-block;
+  width: 1.1rem;
+  height: 1.1rem;
   transition: transform 0.15s ease;
 }
 
 .toc-expand[aria-expanded="true"]::before {
-  transform: rotate(90deg);
+  transform: rotate(180deg);
 }
 
 .toc-expand:hover {
-  background: var(--soft);
-}
-
-.toc-list a[aria-current="location"] {
-  font-weight: 700;
-}
-
-.toc-sub .toc-sub > li > a[aria-current="location"] {
-  color: var(--fg);
+  background: var(--tint);
+  color: var(--accent);
 }
 
 .toc-toggle {
-  margin: 0 0 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+}
+
+.toc-toggle::after {
+  width: 1.2rem;
+  height: 1.2rem;
+  transition: transform 0.15s ease;
+}
+
+.toc-toggle[aria-expanded="true"]::after {
+  transform: rotate(180deg);
 }
 
 @media (max-width: 899.98px) {
+  .toc {
+    margin: 0 0 2rem;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius-box);
+    background: var(--panel);
+  }
+
+  .toc h2 {
+    margin: 0.75rem 1.5rem;
+    font-size: 1.5rem;
+  }
+
+  .toc-list {
+    padding-block: 0 1rem;
+    padding-inline: 1.75rem 1rem;
+  }
+
   .toc.is-collapsed .toc-list,
   .toc.is-collapsed h2 {
     display: none;
@@ -339,199 +602,421 @@ main:focus {
 }
 
 @media (min-width: 900px) {
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr);
-    gap: 2.5rem;
-    max-width: 78rem;
-  }
-
+  /* The space around the list holds the bar beside the marked title and the focus ring, which would be cut off. */
   .toc {
     position: sticky;
-    top: calc(var(--study-statusbar-h, 2.5rem) + 0.5rem);
+    top: calc(var(--study-statusbar-h, 2.25rem) + 1rem);
     align-self: start;
-    max-height: calc(100vh - var(--study-statusbar-h, 2.5rem) - 1.5rem);
+    max-height: calc(100vh - var(--study-statusbar-h, 2.25rem) - 2rem);
+    margin-inline: -1.5rem -0.4rem;
+    padding-block-end: 0.4rem;
+    padding-inline: 1.5rem 0.4rem;
     overflow: auto;
+    scrollbar-width: thin;
   }
 
   .toc-toggle {
     display: none;
   }
-
-  .site-header {
-    padding-left: 1rem;
-  }
 }
 
-/* ------------------------------------------------------------ reading content */
+/* ------------------------------------------------------------ parts and headings */
 
 main p,
 main li,
 main dd,
-main dt,
-main figcaption,
-main label,
-main legend,
-.prose,
-.note,
-.block-intro,
-.stage-intro {
-  max-width: var(--measure);
-}
-
 main h2,
 main h3,
 main h4,
 main h5,
-main h6 {
-  line-height: 1.3;
-  margin: 1.6em 0 0.5em;
+main h6,
+main figcaption,
+main legend {
   max-width: var(--measure);
 }
 
 main h2 {
-  font-size: 1.55rem;
+  margin: 0.45rem 0 0.6rem;
+  font-size: 1.8rem;
+  line-height: 1.2;
 }
 
 main h3 {
-  font-size: 1.3rem;
+  margin: 2rem 0 0.5rem;
+  font-size: 1.35rem;
 }
 
 main h4 {
-  font-size: 1.12rem;
+  margin: 1.75rem 0 0.4rem;
+  font-size: 1.3rem;
 }
 
-main h5,
+main h5 {
+  margin: 1.5rem 0 0.4rem;
+  font-size: 1.2rem;
+}
+
 main h6 {
-  font-size: 1rem;
+  margin: 1.25rem 0 0.3rem;
+  font-size: 1.1rem;
 }
 
-section.module {
-  padding-top: 0.5rem;
-  border-top: 2px solid var(--line);
-  margin-top: 2rem;
+main > section > h2:first-child,
+main > section > header:first-child > :first-child {
+  margin-top: 0;
 }
 
-.module-position,
-.stage-n {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.stage-n {
-  display: block;
-  font-weight: 400;
+main > section + section {
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line);
 }
 
 .stage {
-  margin: 1.5rem 0;
+  margin-top: 3.5rem;
 }
 
+.module-header + .stage {
+  margin-top: 2rem;
+}
+
+.stage > h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 0 0 0.6rem;
+  font-size: 1.45rem;
+}
+
+.stage-n {
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-box);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.stage-intro,
+.block-intro,
+.progress-note,
+.question-count,
+.default-duration,
+.exam-practice-note {
+  color: var(--muted);
+}
+
+.stage-intro {
+  margin: 0 0 1.75rem;
+}
+
+.theory + .theory {
+  margin-top: 3rem;
+}
+
+.theory > h4 {
+  margin-top: 0;
+}
+
+.theory > h4 + .prose > :first-child,
+.callout > .prose > :first-child {
+  margin-top: 0;
+}
+
+.callout > .prose > :last-child,
+.reveal-body > .prose:last-child > :last-child,
+.facts .prose > :last-child {
+  margin-bottom: 0;
+}
+
+main p {
+  margin: 0 0 0.85em;
+}
+
+@media (min-width: 900px) {
+  main h2 {
+    font-size: 2.5rem;
+  }
+
+  main h3 {
+    font-size: 1.5rem;
+  }
+
+  main h4 {
+    font-size: 1.5rem;
+  }
+
+  main > section + section {
+    margin-top: 4rem;
+    padding-top: 3rem;
+  }
+
+  .stage {
+    margin-top: 4.5rem;
+  }
+
+  .stage > h3 {
+    font-size: 1.7rem;
+  }
+
+  .stage-n {
+    padding: 0.4rem 1.05rem;
+    font-size: 1.1875rem;
+  }
+
+  .theory + .theory {
+    margin-top: 3.75rem;
+  }
+}
+
+/* Facts: short pairs of a name and a value. */
 .facts {
-  margin: 0.5rem 0;
-}
-
-.facts > div {
-  margin: 0.2rem 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1rem 2rem;
+  margin: 1.25rem 0;
 }
 
 .facts dt {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .facts dd {
-  margin: 0 0 0.3rem;
+  margin: 0.1rem 0 0;
+}
+
+.overview > .facts {
+  padding: 1rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-box);
+  background: var(--panel);
+}
+
+/* The subject is a sentence: it gets the whole row, and the short facts share the next one. */
+.overview > .facts > div:first-child {
+  grid-column: 1 / -1;
+}
+
+/* An exam's facts can be long: one row each, with the name beside the value. */
+.assessment .facts {
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+  margin: 0.9rem 0;
+}
+
+.module-header .facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 2rem;
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.module-header .facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6rem;
+}
+
+.module-header .facts dt {
+  font-weight: 600;
+}
+
+.module-header .facts dd {
+  margin: 0;
 }
 
 .label,
 .callout-label {
+  margin: 1rem 0 0.25rem;
+  font-weight: 700;
+}
+
+.section-sources,
+.related,
+.tb-theory {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.section-sources .label,
+.related .label,
+.tb-theory .label {
+  margin: 0 0.4rem 0 0;
   font-weight: 600;
-  margin: 0.75rem 0 0.25rem;
 }
 
-.callout {
+/* ------------------------------------------------------------ running text */
+
+.prose ul {
+  margin: 0.75rem 0;
+  padding-inline-start: 1.5rem;
+}
+
+.prose ul > li {
+  margin: 0.3rem 0;
+  padding-inline-start: 0.35rem;
+}
+
+.prose ul > li::marker {
+  color: var(--accent);
+}
+
+/* Numbered steps: the number stands in a round badge. The browser's own list counter also follows a list that
+   starts at another number. An empty string as the marker keeps the list a list for screen readers. */
+.prose ol,
+.project-options {
   margin: 1rem 0;
-  padding: 0.5rem 1rem;
-  border-left: 4px solid var(--info);
-  background: var(--soft);
-  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 0;
+  list-style-type: "";
 }
 
-.callout.misconception {
-  border-left-color: var(--warn);
-  border-left-style: double;
-  border-left-width: 6px;
+.prose ol > li,
+.project-options > li {
+  position: relative;
+  min-height: 2rem;
+  margin: 0.35rem 0;
+  padding: 0.15rem 0;
+  padding-inline-start: 3rem;
 }
 
-pre {
-  max-width: 100%;
-  overflow-x: auto;
-  padding: 0.75rem 1rem;
-  background: var(--code-bg);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  line-height: 1.45;
-  font-size: 0.92rem;
+.prose ol > li::before,
+.project-options > li::before {
+  content: counter(list-item);
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.3rem;
+  border-radius: 1rem;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
-/* A fenced code block scrolls inside its labelled, focusable region, so
-   the arrow keys scroll the element that has focus. The region carries the box; the pre inside is
-   as wide as its longest line and does not scroll by itself (it would become an unnamed Tab stop). */
-.code-wrap {
-  max-width: 100%;
-  overflow-x: auto;
-  margin: 1em 0;
-  background: var(--code-bg);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+.prose li > p {
+  margin: 0 0 0.5em;
 }
 
-.code-wrap > pre {
-  width: max-content;
-  min-width: 100%;
-  max-width: none;
-  margin: 0;
-  overflow: visible;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
+.prose li > :last-child,
+.project-options .prose > :last-child {
+  margin-bottom: 0;
+}
+
+blockquote {
+  margin: 1.25rem 0;
+  padding-inline-start: 1.25rem;
+  border-inline-start: 3px solid var(--edge);
 }
 
 code,
 kbd,
 samp,
 pre {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-family: var(--mono);
 }
 
 :not(pre) > code {
-  padding: 0.05em 0.3em;
-  background: var(--code-bg);
-  border-radius: 4px;
+  padding: 0.12em 0.42em;
+  border-radius: 0.4em;
+  background: var(--pill);
+  color: var(--accent);
   font-size: 0.92em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* A code block scrolls inside its labelled, focusable region, so the arrow keys scroll the element that has focus.
+   The region carries the box; the pre inside is as wide as its longest line and does not scroll by itself (it
+   would become an unnamed Tab stop). Code reads from left to right in every language. */
+.code-wrap {
+  overflow-x: auto;
+  margin: 1.1rem 0;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-box);
+  background: var(--panel);
+  direction: ltr;
+  text-align: left;
+}
+
+.code-wrap > pre {
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: 0.9rem 1.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  counter-reset: line;
+}
+
+/* Line numbers and the line beside them. They are not part of the code, so copied code has none. */
+.code-wrap code:has(.line) {
+  display: block;
+  background: linear-gradient(var(--tree), var(--tree)) 2.4rem 0 / 1px 100% no-repeat;
+}
+
+.line {
+  counter-increment: line;
+}
+
+.line::before {
+  content: counter(line);
+  content: counter(line) / "";
+  display: inline-block;
+  width: 1.4rem;
+  margin-right: 2.1rem;
+  color: var(--comment);
+  text-align: right;
+}
+
+.tok-k {
+  color: var(--keyword);
+}
+
+.tok-b {
+  color: var(--name);
+}
+
+.tok-s {
+  color: var(--string);
+}
+
+.tok-c {
+  color: var(--comment);
 }
 
 .table-wrap {
   max-width: 100%;
   overflow-x: auto;
-  margin: 0.75rem 0;
+  margin: 1.25rem 0;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-box);
 }
 
 table {
+  width: 100%;
   border-collapse: collapse;
-  min-width: 100%;
+  font-size: 1.0625rem;
 }
 
 th,
 td {
-  padding: 0.4rem 0.6rem;
-  border: 1px solid var(--line);
-  text-align: left;
+  padding: 0.6rem 1rem;
+  border-top: 1px solid var(--line);
+  text-align: start;
   vertical-align: top;
 }
 
 thead th {
-  background: var(--soft);
+  border-top: 0;
+  background: var(--panel);
+  font-weight: 700;
 }
 
 /* Markdown column alignment: the renderer writes classes because the CSP forbids inline styles. */
@@ -556,94 +1041,285 @@ img {
 }
 
 figure.asset {
-  margin: 1rem 0;
+  margin: 1.5rem 0;
+}
+
+figure.asset img {
+  display: block;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-box);
 }
 
 figcaption {
+  margin-top: 0.6rem;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 1rem;
 }
 
-blockquote {
-  margin: 1rem 0;
-  padding-left: 1rem;
-  border-left: 3px solid var(--line);
+figcaption p {
+  margin: 0;
 }
 
-.module-nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  padding: 0;
-  list-style: none;
-  margin: 1.5rem 0 0;
-}
+/* ------------------------------------------------------------ boxes */
+/* A worked example, a common mistake, a check, a task and a point to explain share one box. */
 
-/* ------------------------------------------------------------ tasks */
-
+.callout,
 article.task,
-article.teach-back,
-section.assessment {
+article.teach-back {
+  position: relative;
   margin: 1.25rem 0;
-  padding: 0.75rem 1rem 1rem;
-  border: 1px solid var(--line);
+  padding: 1rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-box);
+  background: var(--panel);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.callout-label {
+  margin: 0 0 0.4rem;
+}
+
+.callout .code-wrap,
+.task .code-wrap {
+  border: 0;
   border-radius: var(--radius);
+  background: var(--well);
 }
 
-section.assessment {
-  border-width: 2px;
+.callout .table-wrap,
+.task .table-wrap {
+  background: var(--bg);
 }
 
-.task-title {
-  margin-top: 0.25rem;
+.callout.misconception {
+  --pill: var(--bg);
+  border-color: transparent;
+  background: var(--callout);
 }
 
-.task-ref {
-  margin: 0.5rem 0;
+.misconception::before {
+  position: absolute;
+  top: 1rem;
+  inset-inline-start: 1rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--bar);
 }
+
+.misconception > .callout-label {
+  padding-inline-start: 2.1rem;
+}
+
+/* The label of a task: an icon and its name. */
+.task-title,
+.teach-back > h4 {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin: 0 0 0.6rem;
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.task-title::before,
+.teach-back > h4::before {
+  width: 1.3rem;
+  height: 1.65rem;
+}
+
+.task > .prose > :first-child,
+.teach-back > .prose > :first-child,
+.exec-env > .prose > :first-child {
+  margin-top: 0;
+}
+
+.task > .prose > :last-child,
+.teach-back > .prose > :last-child,
+.exec-env > .prose > :last-child {
+  margin-bottom: 0;
+}
+
+.task-instructions {
+  margin-top: 0.7rem;
+  color: var(--muted);
+}
+
+@media (min-width: 600px) {
+  .overview > .facts,
+  .callout,
+  article.task,
+  article.teach-back {
+    padding: 1.1rem 1.5rem 1.25rem;
+  }
+
+  .callout .code-wrap,
+  .task .code-wrap {
+    margin-inline: -0.75rem;
+  }
+
+  .callout .code-wrap > pre,
+  .task .code-wrap > pre {
+    padding-inline: 0.75rem;
+  }
+
+  .callout.misconception {
+    padding-inline-start: 4.4rem;
+  }
+
+  .misconception::before {
+    top: 1.35rem;
+    inset-inline-start: 1.45rem;
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+
+  .misconception > .callout-label {
+    padding-inline-start: 0;
+    margin-bottom: 0.15rem;
+  }
+}
+
+/* Where there is room, the label stands beside the task with a line between them. */
+@media (min-width: 700px) and (max-width: 899.98px), (min-width: 1100px) {
+  article.task,
+  article.teach-back {
+    display: grid;
+    grid-template-columns: fit-content(14rem) minmax(0, 1fr);
+    column-gap: 1.5rem;
+  }
+
+  .task > *,
+  .teach-back > * {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  .task > .task-title,
+  .teach-back > h4,
+  .task::before,
+  .teach-back::before {
+    grid-row: 1 / span 40;
+    grid-column: 1;
+  }
+
+  .task > .task-title,
+  .teach-back > h4 {
+    margin: 0;
+    padding-inline-end: 1.5rem;
+  }
+
+  .task::before,
+  .teach-back::before {
+    content: "";
+    justify-self: end;
+    border-inline-end: 1px solid var(--tree);
+  }
+
+  .task .code-wrap {
+    margin-inline: 0;
+  }
+}
+
+/* ------------------------------------------------------------ answers */
 
 .options-static {
-  padding-left: 1.5rem;
+  margin: 0.75rem 0;
+  padding-inline-start: 1.5rem;
+}
+
+.choice-note {
+  margin: 0.9rem 0 0;
+  font-weight: 600;
 }
 
 .task-controls,
 .assessment-controls,
 .assessment-results,
 .project-plan {
-  margin: 0.75rem 0;
+  margin: 0.9rem 0 0;
+}
+
+.task-controls:empty,
+.assessment-controls:empty,
+.assessment-results:empty {
+  margin: 0;
 }
 
 fieldset {
-  margin: 0.75rem 0;
-  padding: 0.5rem 0.75rem 0.75rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
   min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 legend {
-  padding: 0 0.3rem;
+  margin: 0 0 0.4rem;
+  padding: 0;
   font-weight: 600;
 }
 
 .choice-option {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
-  margin: 0.35rem 0;
+  position: relative;
+  margin: 0.4rem 0;
 }
 
 .choice-option input {
-  flex: none;
-  width: 1.15rem;
-  height: 1.15rem;
-  margin: 0.25rem 0 0;
+  position: absolute;
+  top: 0.22rem;
+  inset-inline-start: 0;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  accent-color: var(--fill);
 }
 
 .choice-option label {
-  flex: 1 1 auto;
-  min-width: 0;
+  display: block;
+  padding-inline-start: 1.9rem;
+}
+
+.choice-option .note {
+  margin: 0.1rem 0 0;
+  padding-inline-start: 1.9rem;
+}
+
+.attempt-line:not([hidden]) + .answer-fields,
+.note + .answer-fields {
+  margin-top: 0.9rem;
+}
+
+/* The answers of a question are rows that can be pressed anywhere. */
+.choice-fieldset .choice-option input {
+  top: 0.85rem;
+  inset-inline-start: 1rem;
+}
+
+.choice-fieldset .choice-option label {
+  padding: 0.6rem 1rem;
+  padding-inline-start: 2.9rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.choice-fieldset .choice-option input:not(:disabled) + label {
+  cursor: pointer;
+}
+
+.choice-fieldset .choice-option input:not(:disabled) + label:hover {
+  border-color: var(--field);
+}
+
+.choice-fieldset .choice-option input:checked + label {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.option-label p {
+  margin: 0;
 }
 
 .answer-fields label,
@@ -652,13 +1328,16 @@ legend {
 .report-output label,
 .backup-panel label {
   display: block;
-  margin: 0.6rem 0 0.2rem;
+  margin: 0.75rem 0 0.25rem;
   font-weight: 600;
 }
 
-.choice-option label,
+.answer-fields > label:first-child,
+.numeric-row label {
+  margin-top: 0;
+}
+
 .answer-fields .choice-option label {
-  display: block;
   margin: 0;
   font-weight: 400;
 }
@@ -674,20 +1353,21 @@ input[type="file"] {
 textarea,
 input[type="text"] {
   width: 100%;
-  padding: 0.45rem 0.55rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--field);
+  border-radius: var(--radius);
   background: var(--bg);
-  border: 1px solid var(--muted);
-  border-radius: 4px;
 }
 
 textarea {
+  display: block;
   resize: vertical;
   min-height: 4.5em;
 }
 
 .code-input {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  font-size: 0.92rem;
+  font-family: var(--mono);
+  font-size: 1rem;
   tab-size: 4;
 }
 
@@ -718,14 +1398,14 @@ textarea {
 
 .help,
 .char-count {
-  margin: 0.2rem 0;
+  margin: 0.35rem 0 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
 }
 
 .field-error,
 .is-error {
-  margin: 0.25rem 0;
+  margin: 0.35rem 0 0;
   color: var(--bad);
   font-weight: 600;
 }
@@ -736,9 +1416,9 @@ textarea {
   content: "! " / "";
 }
 
-/* Unparsable number while the task is unfinished (10.1): stated in text, not by color alone. */
+/* A number that cannot be read while the task is unfinished: stated in text, not by colour alone. */
 .numeric-status {
-  margin: 0.25rem 0;
+  margin: 0.35rem 0 0;
   font-weight: 600;
 }
 
@@ -753,63 +1433,89 @@ textarea {
   color: var(--bad);
 }
 
-/* Missing and invalid answers of a running attempt (10.1). */
-.attempt-counts {
-  margin: 0.5rem 0;
-  font-weight: 600;
-}
-
 .note {
+  margin: 0.6rem 0 0;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
-.note.is-warning {
-  color: var(--fg);
-  padding: 0.4rem 0.6rem;
-  border: 1px dashed var(--warn);
+.note.is-warning,
+.storage-line[data-status="unavailable"],
+.storage-line[data-status="write_failed"],
+.storage-line[data-status="conflict"],
+.storage-line[data-status="corrupt"] {
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--warn);
   border-radius: var(--radius);
+  background: var(--warn-bg);
+  color: var(--fg);
 }
 
+.task-actions,
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0.75rem 0;
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+}
+
+.task-actions:empty {
+  margin: 0;
 }
 
 button,
 .btn {
   min-height: 2.75rem;
-  padding: 0.45rem 0.95rem;
-  font: inherit;
-  color: var(--fg);
-  background: var(--soft);
-  border: 1px solid var(--muted);
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--field);
   border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--accent);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
 }
 
 button:hover {
-  border-color: var(--fg);
+  border-color: var(--accent);
+  background: var(--tint);
 }
 
 button.primary {
-  background: var(--accent);
-  color: var(--accent-fg);
-  border-color: var(--accent);
-  font-weight: 600;
+  border-color: var(--fill);
+  background: var(--fill);
+  color: var(--on-fill);
+}
+
+button.primary:hover {
+  filter: brightness(1.12);
 }
 
 button.danger {
   border: 2px solid var(--bad);
+  color: var(--bad);
+}
+
+/* The browser's own button in a file field looks like the others. */
+::file-selector-button {
+  min-height: 2.75rem;
+  margin-inline-end: 0.75rem;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--field);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--accent);
+  font: inherit;
+  font-size: 1rem;
   font-weight: 600;
+  cursor: pointer;
 }
 
 button.small {
   min-height: 2.25rem;
-  padding: 0.2rem 0.7rem;
-  font-size: 0.92rem;
+  padding: 0.25rem 0.8rem;
+  font-size: 0.9375rem;
 }
 
 button:disabled {
@@ -819,87 +1525,79 @@ button:disabled {
 
 .confirm-box,
 .import-review {
-  margin: 0.5rem 0;
-  padding: 0.6rem 0.8rem;
+  margin: 1rem 0 0;
+  padding: 0.9rem 1.1rem 1.1rem;
   border: 2px solid var(--warn);
-  border-radius: var(--radius);
+  border-radius: var(--radius-box);
+  background: var(--bg);
 }
 
-.attempt-line,
-.attempt-status {
-  margin: 0.25rem 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-.attempt-status {
-  color: var(--fg);
-  font-weight: 600;
-}
-
-.timer {
-  display: inline-block;
-  margin: 0.4rem 0;
-  padding: 0.2rem 0.6rem;
-  border: 2px solid var(--fg);
-  border-radius: var(--radius);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.question-nav ol {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.9rem;
-  padding: 0;
-  margin: 0.5rem 0;
-  list-style: none;
-}
-
-/* Results carry text plus a distinct border shape, never color alone. */
-
-.result,
-[data-result] {
-  border-left: 5px solid var(--line);
-  padding-left: 0.6rem;
-}
-
-.result {
-  margin: 0.75rem 0;
-  padding: 0.4rem 0.75rem;
-  background: var(--soft);
-  border-radius: 0 var(--radius) var(--radius) 0;
-}
-
-.result-text {
-  font-weight: 700;
+.confirm-box > p {
   margin: 0;
 }
 
-.result .points,
+.attempt-line {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* ------------------------------------------------------------ results */
+/* A result carries text, a symbol and its own kind of line at the side, never colour alone. */
+
+.result,
+[data-result] {
+  border-inline-start: 5px solid var(--line);
+  padding-inline-start: 0.75rem;
+}
+
+.result {
+  margin: 1rem 0 0;
+  padding: 0.6rem 1rem;
+  border-start-end-radius: var(--radius);
+  border-end-end-radius: var(--radius);
+  background: var(--callout);
+}
+
+.result-text {
+  margin: 0;
+  font-weight: 700;
+}
+
 .result .note {
   margin: 0.2rem 0 0;
 }
 
 [data-result="correct"] {
-  border-left: 6px solid var(--ok);
+  border-inline-start: 5px solid var(--ok);
 }
 
 [data-result="incorrect"] {
-  border-left: 6px dashed var(--bad);
+  border-inline-start: 5px dashed var(--bad);
 }
 
 [data-result="invalid"] {
-  border-left: 6px dotted var(--bad);
+  border-inline-start: 5px dotted var(--bad);
 }
 
 [data-result="unanswered"] {
-  border-left: 6px double var(--muted);
+  border-inline-start: 5px double var(--field);
 }
 
 [data-result="not_graded"],
 [data-result="draft"] {
-  border-left: 3px solid var(--info);
+  border-inline-start: 3px solid var(--bar);
+}
+
+.result[data-result="correct"] {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.result[data-result="incorrect"],
+.result[data-result="invalid"] {
+  background: var(--bad-bg);
+  color: var(--bad);
 }
 
 .result[data-result="correct"] .result-text::before {
@@ -913,16 +1611,12 @@ button:disabled {
   content: "\2717  " / "";
 }
 
-.task-results {
-  padding-left: 1.5rem;
-}
-
-.task-results li {
-  margin: 0.35rem 0;
-}
-
 /* Earlier attempts: one row each without list numbers, the facts on one line and the answer button below them
    with room above it. A short answer sits to the right of the button, green when correct, red when not. */
+.attempt-history {
+  margin: 1.25rem 0 0;
+}
+
 .history-list {
   list-style: none;
   margin: 0.4rem 0 0;
@@ -930,10 +1624,20 @@ button:disabled {
 }
 
 .history-list > li {
-  margin: 0.6rem 0;
-  padding: 0.55rem 0.75rem 0.6rem;
-  background: var(--soft);
-  border-radius: 0 var(--radius) var(--radius) 0;
+  margin: 0.6rem 0 0;
+  padding: 0.7rem 1rem 0.8rem;
+  border-start-end-radius: var(--radius);
+  border-end-end-radius: var(--radius);
+  background: var(--bg);
+}
+
+.history-list > li > .btn {
+  display: block;
+  margin-top: 0.5rem;
+}
+
+.assessment-results .history-list > li {
+  background: var(--panel);
 }
 
 .history-facts {
@@ -965,31 +1669,33 @@ button:disabled {
   margin: 0;
 }
 
-/* ------------------------------------------------------------ reveals */
+/* ------------------------------------------------------------ hints and solutions */
 
-details.reveal {
-  margin: 0.5rem 0;
+.reveal {
+  margin: 0.75rem 0 0;
 }
 
 details.reveal > summary {
-  cursor: pointer;
-  font-weight: 600;
   min-height: 2.75rem;
   padding: 0.5rem 0;
-}
-
-.reveal {
-  margin: 0.5rem 0;
-}
-
-.reveal-toggle[aria-expanded="true"] {
-  background: var(--bg);
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .reveal-body {
-  margin: 0.4rem 0 0.75rem;
-  padding: 0.4rem 0 0.4rem 1rem;
-  border-left: 3px solid var(--line);
+  margin: 0.9rem 0 0.25rem;
+  padding-inline-start: 1.1rem;
+  border-inline-start: 3px solid var(--tint);
+}
+
+.reveal-body > .label:first-child {
+  margin-top: 0;
+}
+
+.answer-key {
+  margin: 0 0 0.6rem;
+  font-weight: 700;
 }
 
 /* While a timed attempt runs, its tasks hide hints, solutions, rubrics and the links to theory and
@@ -999,71 +1705,209 @@ details.reveal > summary {
   display: none;
 }
 
-/* ------------------------------------------------------------ folded source list */
+/* ------------------------------------------------------------ exams */
+
+section.assessment {
+  margin: 2rem 0;
+  padding: 1.1rem 1rem 1rem;
+  border: 1px solid var(--edge);
+  border-radius: 1rem;
+}
+
+.assessment > :first-child {
+  margin-top: 0;
+}
+
+.assessment > .question-count,
+.assessment > .default-duration {
+  margin: 0;
+}
+
+.assessment-instructions {
+  margin-top: 1rem;
+}
+
+.assessment-tasks {
+  margin-top: 1.5rem;
+}
+
+.task-ref {
+  margin: 0.75rem 0;
+}
+
+.attempt-status,
+.attempt-counts {
+  margin: 0.6rem 0 0;
+  font-weight: 700;
+}
+
+.timer {
+  width: fit-content;
+  margin: 0.9rem 0 0;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius);
+  background: var(--tint);
+  color: var(--accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.question-nav ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.results-heading {
+  margin-top: 1.5rem;
+}
+
+.subtotal {
+  margin: 0;
+  font-weight: 700;
+}
+
+.task-results {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style-position: inside;
+}
+
+.task-results > li {
+  margin: 0.5rem 0;
+}
+
+@media (min-width: 600px) {
+  section.assessment {
+    padding: 1.6rem 1.5rem 1.5rem;
+  }
+
+  .assessment .facts > div {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .assessment .facts dd {
+    margin: 0;
+  }
+}
+
+/* ------------------------------------------------------------ project, review, sources and tools */
+
+.project-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.project-plan textarea,
+.project-plan input[type="text"] {
+  max-width: var(--measure);
+}
+
+.progress-list,
+.source-facts {
+  margin: 0.5rem 0;
+  padding-inline-start: 1.5rem;
+}
 
 .sources-details > summary {
-  cursor: pointer;
-  font-weight: 600;
-  color: var(--accent);
   padding: 0.35rem 0;
-}
-
-.sources-details[open] > summary {
-  margin-bottom: 0.5rem;
-}
-
-/* ------------------------------------------------------------ panels */
-
-.storage-line[data-status="unavailable"],
-.storage-line[data-status="write_failed"],
-.storage-line[data-status="conflict"],
-.storage-line[data-status="corrupt"] {
-  padding: 0.4rem 0.6rem;
-  border: 2px solid var(--warn);
-  border-radius: var(--radius);
-}
-
-.report-text {
-  width: 100%;
-  min-height: 14em;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  font-size: 0.88rem;
-}
-
-.progress-list {
-  padding-left: 1.3rem;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .source-list {
-  padding-left: 1.3rem;
+  margin: 1rem 0 0;
+  padding-inline-start: 1.75rem;
+}
+
+.source {
+  margin: 0 0 1.5rem;
+}
+
+.source > p {
+  margin: 0;
 }
 
 .source-facts {
-  margin: 0.2rem 0;
-  padding-left: 1.2rem;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 1rem;
 }
 
-/* ------------------------------------------------------------ small screens */
+.feedback > section {
+  margin: 1.25rem 0 0;
+  padding: 1rem 1rem 1.1rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-box);
+  background: var(--panel);
+  font-size: 1.0625rem;
+}
 
-@media (max-width: 480px) {
-  .course-title {
-    font-size: 1.5rem;
+.feedback h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.storage-line,
+.msg {
+  margin: 0.6rem 0 0;
+}
+
+.msg:empty {
+  margin: 0;
+}
+
+.report-list {
+  margin-block: 0.75rem;
+}
+
+.report-text {
+  min-height: 14em;
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+}
+
+.module-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin: 3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 600px) {
+  .feedback > section {
+    padding: 1.15rem 1.5rem 1.3rem;
   }
+}
 
-  article.task,
-  article.teach-back,
-  section.assessment {
-    padding: 0.6rem 0.7rem 0.8rem;
-  }
+/* ------------------------------------------------------------ small screens, motion and high contrast */
 
-  .actions button {
+@media (max-width: 479.98px) {
+  .actions button,
+  .task-actions button {
     flex: 1 1 auto;
   }
 
-  .timerbar {
-    margin-left: 0;
+  .code-wrap > pre {
+    padding: 0.8rem 0.9rem;
+    font-size: 0.9375rem;
+  }
+
+  .code-wrap code:has(.line) {
+    background-position-x: 1.9rem;
+  }
+
+  .line::before {
+    width: 1.2rem;
+    margin-right: 1.4rem;
   }
 }
 
@@ -1077,27 +1921,91 @@ details.reveal > summary {
   }
 }
 
-/* ------------------------------------------------------------ print (9.6) */
+/* High contrast replaces every background, so the icons draw in the system's text colour and labels get a frame. */
+@media (forced-colors: active) {
+  .app-name::before,
+  .task-title::before,
+  .teach-back > h4::before,
+  .misconception::before,
+  .toc-toggle::after,
+  .toc-expand::before,
+  .toc-list > li > a::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
 
+  .app-name,
+  .module-position,
+  .stage-n,
+  .timerbar,
+  .timer,
+  .prose ol > li::before,
+  .project-options > li::before {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* ------------------------------------------------------------ print */
+
+/* Paper is white in dark mode too, so every colour has a value here. */
 @media print {
   :root {
     --bg: #ffffff;
     --fg: #000000;
     --muted: #333333;
     --line: #999999;
-    --soft: #ffffff;
-    --code-bg: #ffffff;
+    --edge: #999999;
+    --tree: #999999;
+    --field: #666666;
+    --panel: #ffffff;
+    --well: #ffffff;
+    --callout: #ffffff;
+    --tint: #ffffff;
+    --pill: #ffffff;
+    --accent: #000000;
+    --bar: #000000;
+    --fill: #000000;
+    --focus: #000000;
+    --ok: #12652f;
+    --ok-bg: #ffffff;
+    --bad: #ab1f1b;
+    --bad-bg: #ffffff;
+    --warn: #855300;
+    --warn-bg: #ffffff;
+    --keyword: #000000;
+    --name: #000000;
+    --string: #000000;
+    --comment: #555555;
+    --measure: none;
+    color-scheme: light;
   }
 
   body {
-    background: #ffffff;
-    color: #000000;
     font-size: 11pt;
+    line-height: 1.45;
   }
 
+  .callout,
+  article.task,
+  article.teach-back,
+  table {
+    font-size: 10.5pt;
+  }
+
+  .site-header,
   .layout {
     display: block;
+    max-width: none;
     padding: 0;
+  }
+
+  .site-header {
+    margin-bottom: 1.5rem;
+  }
+
+  main {
+    padding: 0;
+    border: 0;
   }
 
   .toc,
@@ -1120,7 +2028,8 @@ details.reveal > summary {
 
   .print-only {
     display: block;
-    padding: 0.3rem 0.5rem;
+    margin: 0.75rem 0 0;
+    padding: 0.3rem 0.6rem;
     border: 1px solid #000000;
   }
 
@@ -1152,21 +2061,68 @@ details.reveal > summary {
     display: block !important;
   }
 
+  /* Printers leave out backgrounds: icons go, and labels, badges and code in a sentence get a thin line. */
+  .app-name::before,
+  .task-title::before,
+  .teach-back > h4::before,
+  .misconception::before {
+    display: none;
+  }
+
+  .app-name,
+  .module-position,
+  .stage-n,
+  .prose ol > li::before,
+  .project-options > li::before {
+    border: 1px solid #666666;
+  }
+
+  .callout.misconception {
+    padding-inline-start: 1.5rem;
+    border-color: #999999;
+  }
+
+  article.task,
+  article.teach-back {
+    display: block;
+  }
+
+  .task > .task-title,
+  .teach-back > h4 {
+    margin: 0 0 0.3rem;
+  }
+
+  .task::before,
+  .teach-back::before {
+    display: none;
+  }
+
+  .code-wrap,
+  .callout .code-wrap,
+  .task .code-wrap {
+    margin-inline: 0;
+    border: 1px solid #999999;
+  }
+
   .table-wrap,
   .code-wrap,
   pre {
     overflow: visible;
   }
 
-  pre {
-    white-space: pre-wrap;
+  /* A filled row would cover the round corners of the frame. */
+  thead th {
+    background: none;
   }
 
   .code-wrap > pre {
     width: auto;
+    padding: 0.5rem 0.75rem;
+    font-size: 9.5pt;
+    white-space: pre-wrap;
   }
 
-  pre,
+  .code-wrap,
   table,
   figure,
   .result {
@@ -1175,207 +2131,26 @@ details.reveal > summary {
 
   h2,
   h3,
-  h4 {
+  h4,
+  h5,
+  .callout-label {
     break-after: avoid;
   }
 
-  article.task,
-  article.teach-back,
-  section.assessment {
-    border-color: #999999;
-  }
-}
-
-/* ------------------------------------------------------------ layout and parts */
-/* The page is centered and the content column is as wide as comfortable reading, so text fills its box
-   instead of leaving an empty band on the right. Each main part is its own box. */
-
-.site-header,
-.layout {
-  max-width: 70rem;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-@media (min-width: 900px) {
-  .layout {
-    grid-template-columns: minmax(14rem, 18rem) minmax(0, 48rem);
-    justify-content: center;
-    gap: 2rem;
+  main h2 {
+    font-size: 18pt;
   }
 
-  .site-header {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-}
-
-@media screen {
-  .toc,
-  main > section {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-  }
-
-  main > section {
-    margin: 0 0 3rem;
-    padding: 1.25rem 1.5rem 1.5rem;
-  }
-
-  main > section:first-child {
-    margin-top: 0;
-  }
-
-  section.module {
-    border-top: 1px solid var(--line);
+  .course-title {
+    font-size: 22pt;
   }
 
   .stage {
-    margin: 3.5rem 0 0;
-    padding-top: 1.5rem;
-    border-top: 3px solid var(--line);
+    margin-top: 2rem;
   }
 
-  .stage > h3 {
-    margin-top: 0;
-  }
-
-  .theory + .theory {
-    margin-top: 3rem;
-    padding-top: 1.5rem;
-    border-top: 2px solid var(--line);
-  }
-
-  /* A new theory section starts with a marked heading, so the learner sees where the next topic begins. */
-  .theory > h4 {
-    margin-top: 0.25rem;
-    padding-left: 0.65rem;
-    border-left: 5px solid var(--accent);
-  }
-
-  .overview-part {
-    margin-top: 1.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--line);
-  }
-
-  .overview-part > h3 {
-    margin-top: 0;
-  }
-
-  .overview .prose p,
-  .overview-part p {
-    margin: 0 0 0.75rem;
-  }
-
-  .overview .facts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-    gap: 0.6rem;
-    margin: 0.75rem 0 0;
-  }
-
-  .overview .facts > div,
-  .module-header .facts > div {
-    margin: 0;
-    padding: 0.5rem 0.75rem;
-    background: var(--soft);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-  }
-
-  .module-header .facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-  }
-
-  article.task,
-  section.assessment {
-    margin: 1.25rem 0;
-    padding: 0.9rem 1rem;
-    background: var(--soft);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-  }
-
-  article.teach-back {
-    margin: 0.75rem 0;
-    padding: 0.75rem 1rem;
-    background: var(--soft);
-    border-left: 4px solid var(--accent);
-    border-radius: 0 8px 8px 0;
-  }
-
-  article.teach-back h4 {
-    margin: 0 0 0.25rem;
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
-
-  article.teach-back .tb-prompt p {
-    margin: 0 0 0.4rem;
-    font-weight: 600;
-  }
-
-  .tb-theory .label {
-    display: inline;
-    margin: 0 0.4rem 0 0;
-    font-weight: 400;
-    color: var(--muted);
-  }
-
-  /* Tools: three small boxes at the bottom of the page. */
-  section.feedback {
-    font-size: 0.95rem;
-  }
-
-  section.feedback > section {
-    margin: 0.75rem 0 0;
-    padding: 0.75rem 1rem;
-    background: var(--soft);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-  }
-
-  section.feedback h3 {
-    margin: 0 0 0.4rem;
-    font-size: 1rem;
-  }
-}
-
-@media screen {
-  main > section > h2:first-child,
-  main > section > header:first-child > :first-child {
-    margin-top: 0;
-  }
-
-  .overview .facts {
-    align-items: stretch;
-  }
-
-  /* The subject is a sentence: it gets the whole row, the short facts share the next one. */
-  .overview .facts > div:first-child {
-    grid-column: 1 / -1;
-  }
-}
-
-/* Phones: the boxes keep their frame but give the text more of the narrow width. */
-@media screen and (max-width: 599.98px) {
-  main > section {
-    padding: 1rem 0.75rem 1.25rem;
-  }
-
-  article.task,
-  section.assessment,
-  article.teach-back {
-    padding-left: 0.6rem;
-    padding-right: 0.6rem;
-  }
-
-  section.assessment article.task {
-    margin-left: -0.3rem;
-    margin-right: -0.3rem;
+  main > section + section {
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
   }
 }
